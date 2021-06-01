@@ -31,7 +31,7 @@
   - `@babel/preset-react`
 
     - 如果 _package.json_ 的 `dependencies` 或是 `peerDependencies` 中包含 _react_ ，则以 _react_ 作为 _jsx_ 导入源，否则以 _wc-jsx_ 作为 _jsx_ 导入源
-    - 如果 `semver.satisfies('17.0.0', react)` ，则配置 `runtime` 为 `'automatic'` ，否则配置  `runtime` 为 `'classic'`
+    - 如果 `!new SemverRange('<17').intersects(new SemverRange(react))` （也就是当前项目需要兼容 17 以下的版本），则配置 `runtime` 为 `'automatic'` ，否则配置  `runtime` 为 `'classic'`
 
 - 如果 _package.json_ 的 `dependencies` 或是 `peerDependencies` 中包含 `/^@babel\/runtime(-corejs(?<corejs>\d))?$/` ，则启用 _@babel/plugin-transform-runtime_
 
